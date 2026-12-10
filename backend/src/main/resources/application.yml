@@ -1,0 +1,47 @@
+server:
+  port: ${PORT:8081}
+  forward-headers-strategy: framework
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: exam-attendance
+  datasource:
+    # File-based H2 database (PostgreSQL compatibility mode). For PostgreSQL run with --spring.profiles.active=postgres
+    url: ${DB_URL:jdbc:h2:file:./data/exam-attendance;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;AUTO_SERVER=TRUE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  jwt:
+    # Override in production: export JWT_SECRET with at least 32 random characters
+    secret: ${JWT_SECRET:change-me-dev-secret-0123456789-abcdefghijklmnopqrstuvwxyz}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  upload-dir: ${UPLOAD_DIR:./data/uploads}
+  cors-origins: ${CORS_ORIGINS:http://localhost:3000}
+  seed-demo-data: ${SEED_DEMO_DATA:true}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/exam_attendance}
+    username: ${DB_USER:exam}
+    password: ${DB_PASSWORD:exam}
