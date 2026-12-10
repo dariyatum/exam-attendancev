@@ -17,3 +17,4 @@ frontend/.env.local
 .vscode/
 *.iml
 .DS_Store
+logs/
