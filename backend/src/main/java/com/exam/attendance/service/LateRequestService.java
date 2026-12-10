@@ -119,6 +119,7 @@ public class LateRequestService {
         d.setPhysicalCopy(physicalCopy);
         d.setUploadedBy(by);
         documents.save(d);
+        r.getDocuments().add(d);
         if (logHistory) addHistory(r, "DOCUMENT_ADDED", r.getStatus(), r.getStatus(), f.originalName(), by);
         audit.log("DOCUMENT_UPLOADED", "SupportingDocument", d.getId(), f.originalName() + " (" + f.contentType() + ", "
                 + f.size() + " bytes, sha256 " + f.sha256() + ") for request " + r.getId());
@@ -193,8 +194,7 @@ public class LateRequestService {
 
     private LateRequest reload(Long id) {
         requests.flush();
-        LateRequest r = load(id);
-        return r;
+        return load(id);
     }
 
     @Transactional(readOnly = true)
